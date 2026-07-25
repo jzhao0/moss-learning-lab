@@ -1,0 +1,301 @@
+
+> moss-risk-engine-prototype@0.1.0 demo:all
+> for file in scenarios/*.json; do echo; echo "===== $file ====="; node src/cli.mjs "$file"; done
+
+
+===== scenarios/low.json =====
+Moss Risk Engine Prototype v0.1
+--------------------------------
+Protocol: Kuru candidate scenario
+Action: swap
+Input mode: mock
+Overall risk: LOW
+Hard stop: false
+Recommendation: REVIEW_AND_CONFIRM
+Data status: COMPLETE
+
+Dimension results:
+- protocol: LOW
+  • Protocol audit status is recorded as audited.
+  • Protocol contracts are recorded as open source.
+  • Administrative-control risk is recorded as low.
+- market: LOW
+  • Price impact is 25 bps.
+  • Configured slippage is 40 bps.
+- transaction: LOW
+  • Trade size is 8 bps of available liquidity.
+- simulation: LOW
+  • Simulation completed successfully.
+
+Structured JSON:
+{
+  "engineVersion": "0.1.0",
+  "project": "Monad pre-transaction risk assistant",
+  "protocol": "Kuru candidate scenario",
+  "action": "swap",
+  "sourceMode": "mock",
+  "overallRisk": "LOW",
+  "hardStop": false,
+  "recommendation": "REVIEW_AND_CONFIRM",
+  "dataStatus": "COMPLETE",
+  "missingData": [],
+  "dimensions": {
+    "protocol": {
+      "level": "LOW",
+      "points": 0,
+      "reasons": [
+        "Protocol audit status is recorded as audited.",
+        "Protocol contracts are recorded as open source.",
+        "Administrative-control risk is recorded as low."
+      ]
+    },
+    "market": {
+      "level": "LOW",
+      "points": 0,
+      "reasons": [
+        "Price impact is 25 bps.",
+        "Configured slippage is 40 bps."
+      ]
+    },
+    "transaction": {
+      "level": "LOW",
+      "points": 0,
+      "reasons": [
+        "Trade size is 8 bps of available liquidity."
+      ]
+    },
+    "simulation": {
+      "level": "LOW",
+      "points": 0,
+      "hardStop": false,
+      "reasons": [
+        "Simulation completed successfully."
+      ]
+    }
+  },
+  "disclaimer": "Prototype risk output for testing only; not investment advice."
+}
+
+===== scenarios/missing-data.json =====
+Moss Risk Engine Prototype v0.1
+--------------------------------
+Protocol: Kuru candidate scenario
+Action: swap
+Input mode: mock
+Overall risk: UNKNOWN
+Hard stop: false
+Recommendation: INSUFFICIENT_DATA
+Data status: INCOMPLETE
+Missing data: market.priceImpactBps
+
+Dimension results:
+- protocol: LOW
+  • Protocol audit status is recorded as audited.
+  • Protocol contracts are recorded as open source.
+  • Administrative-control risk is recorded as low.
+- market: UNKNOWN
+  • Configured slippage is 40 bps.
+- transaction: LOW
+  • Trade size is 8 bps of available liquidity.
+- simulation: LOW
+  • Simulation completed successfully.
+
+Structured JSON:
+{
+  "engineVersion": "0.1.0",
+  "project": "Monad pre-transaction risk assistant",
+  "protocol": "Kuru candidate scenario",
+  "action": "swap",
+  "sourceMode": "mock",
+  "overallRisk": "UNKNOWN",
+  "hardStop": false,
+  "recommendation": "INSUFFICIENT_DATA",
+  "dataStatus": "INCOMPLETE",
+  "missingData": [
+    "market.priceImpactBps"
+  ],
+  "dimensions": {
+    "protocol": {
+      "level": "LOW",
+      "points": 0,
+      "reasons": [
+        "Protocol audit status is recorded as audited.",
+        "Protocol contracts are recorded as open source.",
+        "Administrative-control risk is recorded as low."
+      ]
+    },
+    "market": {
+      "level": "UNKNOWN",
+      "points": 0,
+      "reasons": [
+        "Configured slippage is 40 bps."
+      ]
+    },
+    "transaction": {
+      "level": "LOW",
+      "points": 0,
+      "reasons": [
+        "Trade size is 8 bps of available liquidity."
+      ]
+    },
+    "simulation": {
+      "level": "LOW",
+      "points": 0,
+      "hardStop": false,
+      "reasons": [
+        "Simulation completed successfully."
+      ]
+    }
+  },
+  "disclaimer": "Prototype risk output for testing only; not investment advice."
+}
+
+===== scenarios/moderate.json =====
+Moss Risk Engine Prototype v0.1
+--------------------------------
+Protocol: Kuru candidate scenario
+Action: swap
+Input mode: mock
+Overall risk: MODERATE
+Hard stop: false
+Recommendation: REVIEW_AND_CONFIRM
+Data status: COMPLETE
+
+Dimension results:
+- protocol: MODERATE
+  • Protocol audit status is recorded as audited.
+  • Protocol contracts are recorded as open source.
+  • Administrative-control risk is recorded as medium.
+- market: MODERATE
+  • Price impact is moderate at 120 bps.
+  • Configured slippage is moderate at 80 bps.
+- transaction: MODERATE
+  • Trade size is moderate at 35 bps of liquidity.
+- simulation: MODERATE
+  • Simulation completed successfully.
+  • Low-severity warning: Gas estimate is higher than the baseline scenario.
+
+Structured JSON:
+{
+  "engineVersion": "0.1.0",
+  "project": "Monad pre-transaction risk assistant",
+  "protocol": "Kuru candidate scenario",
+  "action": "swap",
+  "sourceMode": "mock",
+  "overallRisk": "MODERATE",
+  "hardStop": false,
+  "recommendation": "REVIEW_AND_CONFIRM",
+  "dataStatus": "COMPLETE",
+  "missingData": [],
+  "dimensions": {
+    "protocol": {
+      "level": "MODERATE",
+      "points": 1,
+      "reasons": [
+        "Protocol audit status is recorded as audited.",
+        "Protocol contracts are recorded as open source.",
+        "Administrative-control risk is recorded as medium."
+      ]
+    },
+    "market": {
+      "level": "MODERATE",
+      "points": 2,
+      "reasons": [
+        "Price impact is moderate at 120 bps.",
+        "Configured slippage is moderate at 80 bps."
+      ]
+    },
+    "transaction": {
+      "level": "MODERATE",
+      "points": 1,
+      "reasons": [
+        "Trade size is moderate at 35 bps of liquidity."
+      ]
+    },
+    "simulation": {
+      "level": "MODERATE",
+      "points": 1,
+      "hardStop": false,
+      "reasons": [
+        "Simulation completed successfully.",
+        "Low-severity warning: Gas estimate is higher than the baseline scenario."
+      ]
+    }
+  },
+  "disclaimer": "Prototype risk output for testing only; not investment advice."
+}
+
+===== scenarios/stop.json =====
+Moss Risk Engine Prototype v0.1
+--------------------------------
+Protocol: Kuru candidate scenario
+Action: swap
+Input mode: mock
+Overall risk: HIGH
+Hard stop: true
+Recommendation: STOP
+Data status: COMPLETE
+
+Dimension results:
+- protocol: LOW
+  • Protocol audit status is recorded as audited.
+  • Protocol contracts are recorded as open source.
+  • Administrative-control risk is recorded as low.
+- market: HIGH
+  • Price impact is high at 650 bps.
+  • Configured slippage is high at 400 bps.
+- transaction: HIGH
+  • Trade size is high at 220 bps of liquidity.
+- simulation: HIGH
+  • Simulation failed.
+  • High-severity warning: Simulation reverted before completion.
+
+Structured JSON:
+{
+  "engineVersion": "0.1.0",
+  "project": "Monad pre-transaction risk assistant",
+  "protocol": "Kuru candidate scenario",
+  "action": "swap",
+  "sourceMode": "mock",
+  "overallRisk": "HIGH",
+  "hardStop": true,
+  "recommendation": "STOP",
+  "dataStatus": "COMPLETE",
+  "missingData": [],
+  "dimensions": {
+    "protocol": {
+      "level": "LOW",
+      "points": 0,
+      "reasons": [
+        "Protocol audit status is recorded as audited.",
+        "Protocol contracts are recorded as open source.",
+        "Administrative-control risk is recorded as low."
+      ]
+    },
+    "market": {
+      "level": "HIGH",
+      "points": 8,
+      "reasons": [
+        "Price impact is high at 650 bps.",
+        "Configured slippage is high at 400 bps."
+      ]
+    },
+    "transaction": {
+      "level": "HIGH",
+      "points": 4,
+      "reasons": [
+        "Trade size is high at 220 bps of liquidity."
+      ]
+    },
+    "simulation": {
+      "level": "HIGH",
+      "points": 11,
+      "hardStop": true,
+      "reasons": [
+        "Simulation failed.",
+        "High-severity warning: Simulation reverted before completion."
+      ]
+    }
+  },
+  "disclaimer": "Prototype risk output for testing only; not investment advice."
+}

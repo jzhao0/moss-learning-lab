@@ -1,0 +1,16 @@
+
+> moss-risk-engine-prototype@0.1.0 test
+> node --test test/*.test.mjs
+
+[32m✔ low-risk scenario remains LOW [90m(4.347791ms)[39m[39m
+[32m✔ moderate scenario produces MODERATE risk [90m(0.718958ms)[39m[39m
+[32m✔ failed simulation triggers HIGH risk and hard stop [90m(0.646042ms)[39m[39m
+[32m✔ missing critical market data does not become LOW [90m(0.560334ms)[39m[39m
+[34mℹ tests 4[39m
+[34mℹ suites 0[39m
+[34mℹ pass 4[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 56.633417[39m

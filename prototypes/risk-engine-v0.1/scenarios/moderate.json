@@ -1,0 +1,29 @@
+{
+  "protocol": {
+    "name": "Kuru candidate scenario",
+    "auditStatus": "audited",
+    "isOpenSource": true,
+    "adminRisk": "medium"
+  },
+  "transaction": {
+    "action": "swap",
+    "sizeToLiquidityBps": 35
+  },
+  "market": {
+    "priceImpactBps": 120,
+    "slippageBps": 80
+  },
+  "simulation": {
+    "success": true,
+    "warnings": [
+      {
+        "severity": "low",
+        "message": "Gas estimate is higher than the baseline scenario."
+      }
+    ]
+  },
+  "meta": {
+    "sourceMode": "mock",
+    "notes": "Mock input used to validate a moderate-risk result."
+  }
+}

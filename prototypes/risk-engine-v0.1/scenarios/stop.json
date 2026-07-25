@@ -1,0 +1,29 @@
+{
+  "protocol": {
+    "name": "Kuru candidate scenario",
+    "auditStatus": "audited",
+    "isOpenSource": true,
+    "adminRisk": "low"
+  },
+  "transaction": {
+    "action": "swap",
+    "sizeToLiquidityBps": 220
+  },
+  "market": {
+    "priceImpactBps": 650,
+    "slippageBps": 400
+  },
+  "simulation": {
+    "success": false,
+    "warnings": [
+      {
+        "severity": "high",
+        "message": "Simulation reverted before completion."
+      }
+    ]
+  },
+  "meta": {
+    "sourceMode": "mock",
+    "notes": "Mock input used to validate hard-stop behavior."
+  }
+}

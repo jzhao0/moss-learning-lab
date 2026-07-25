@@ -1,0 +1,12 @@
+{
+  "name": "moss-risk-engine-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Explainable pre-transaction risk engine CLI prototype",
+  "scripts": {
+    "demo": "node src/cli.mjs scenarios/moderate.json",
+    "demo:all": "for file in scenarios/*.json; do echo; echo \"===== $file =====\"; node src/cli.mjs \"$file\"; done",
+    "test": "node --test test/*.test.mjs"
+  }
+}

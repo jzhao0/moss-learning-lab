@@ -1,0 +1,23 @@
+{
+  "protocol": {
+    "name": "Kuru candidate scenario",
+    "auditStatus": "audited",
+    "isOpenSource": true,
+    "adminRisk": "low"
+  },
+  "transaction": {
+    "action": "swap",
+    "sizeToLiquidityBps": 8
+  },
+  "market": {
+    "slippageBps": 40
+  },
+  "simulation": {
+    "success": true,
+    "warnings": []
+  },
+  "meta": {
+    "sourceMode": "mock",
+    "notes": "Mock input used to verify missing-data handling."
+  }
+}
